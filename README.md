@@ -1,7 +1,5 @@
-# magic-lantern-Canon-R6-SD-card-setup
-macOS utility to back up and patch exFAT VBR boot flags (BOOTDISK, EOS_DEVELOP) on SD cards for experimental Magic Lantern builds on Canon EOS R6
-
 # Canon R6 Magic Lantern SD Card Prep (macOS)
+macOS utility to back up and patch exFAT VBR boot flags (BOOTDISK, EOS_DEVELOP) on SD cards for experimental Magic Lantern builds on Canon EOS R6
 
 A shell utility for macOS that verifies an `EOS_DIGITAL` exFAT SD card containing Magic Lantern files (`autoexec.bin` and `ML/`), creates a backup of the first 24 sectors of the partition VBR, verifies the exFAT checksum, patches the `BOOTDISK` and `EOS_DEVELOP` flags with recalculated checksums, and safely remounts/ejects the card.
 
