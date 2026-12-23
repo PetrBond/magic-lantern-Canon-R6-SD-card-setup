@@ -1,0 +1,4 @@
+*.bin
+ml_r6_backup/
+.DS_Store
+._*
