@@ -30,6 +30,10 @@ These scripts perform **low-level raw disk writes** (`sudo dd`) to the Volume Bo
 ### Why Step 1 is needed
 Canon R6 does not enable the Magic Lantern boot flag out of the box. Canon Basic enable scripts run **only from Slot 2** and **only from an SDHC card (≤ 32 GB) formatted as FAT32** — they will not run from Slot 1 or from exFAT/SDXC cards. Running Step 1 once executes `EnableBootDisk()` (if the firmware signature matches `1.9.0`) and unlocks the camera so it can boot Magic Lantern cards afterward.
 
+- **Canon Basic scripts (upstream):**
+  - Enable boot flag (R6 1.9.0): [`tools/r6/bootflag-enable`](https://github.com/simoneluconi/magiclantern-eosr/tree/main/tools/r6/bootflag-enable)
+  - Disable boot flag: [`tools/r6/bootflag-disable`](https://github.com/simoneluconi/magiclantern-eosr/tree/main/tools/r6/bootflag-disable)
+
 ### Usage
 
 ```bash
