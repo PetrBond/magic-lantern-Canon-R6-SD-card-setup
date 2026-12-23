@@ -1,5 +1,4 @@
 # Canon R6 Magic Lantern SD Card Prep (macOS)
-macOS utility to back up and patch exFAT VBR boot flags (BOOTDISK, EOS_DEVELOP) on SD cards for experimental Magic Lantern builds on Canon EOS R6
 
 A shell utility for macOS that verifies an `EOS_DIGITAL` exFAT SD card containing Magic Lantern files (`autoexec.bin` and `ML/`), creates a backup of the first 24 sectors of the partition VBR, verifies the exFAT checksum, patches the `BOOTDISK` and `EOS_DEVELOP` flags with recalculated checksums, and safely remounts/ejects the card.
 
@@ -7,6 +6,7 @@ A shell utility for macOS that verifies an `EOS_DIGITAL` exFAT SD card containin
 
 - **Experimental ML for Canon R6:** [simoneluconi/magiclantern-eosr](https://github.com/simoneluconi/magiclantern-eosr) — unofficial, experimental port targeting Canon EOS R6 firmware 1.9.0 (not affiliated with or endorsed by the Magic Lantern team).
 - **External SSDs:** Not strictly required to disconnect, since the script resolves `/Volumes/EOS_DIGITAL` via `diskutil` and blocks `Internal` drives, but disconnecting unrelated external drives (especially any other volume named `EOS_DIGITAL`) is a good extra precaution before running `sudo dd`.
+- **Local artifacts:** Keep `.gitignore` in the repository so `*.bin`, `ml_r6_backup/`, and macOS metadata files (`.DS_Store`, `._*`) are not committed.
 
 ## Warning / Disclaimer
 
@@ -23,3 +23,4 @@ This script performs **low-level raw disk writes** (`sudo dd`) to the Volume Boo
 ```bash
 chmod +x make_ml_card.sh
 ./make_ml_card.sh
+```
