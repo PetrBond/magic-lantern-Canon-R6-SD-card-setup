@@ -7,8 +7,8 @@ A shell utility for macOS that verifies an `EOS_DIGITAL` exFAT SD card containin
 
 ## Upstream & Notes
 
-- **Experimental ML for Canon R6:** Add the verified GitHub URL of the upstream/experimental R6 Magic Lantern project you are testing here (this repository is not affiliated with its maintainers).
-- **External SSDs:** Not strictly required to disconnect, since the script resolves `/Volumes/EOS_DIGITAL` via `diskutil` and blocks `Internal` drives[cite: 1, 2], but disconnecting unrelated external drives (especially any other volume named `EOS_DIGITAL`) is a good extra precaution before running `sudo dd`[cite: 1, 2].
+- **Experimental ML for Canon R6:** [simoneluconi/magiclantern-eosr](https://github.com/simoneluconi/magiclantern-eosr) — unofficial, experimental port targeting Canon EOS R6 firmware 1.9.0 (not affiliated with or endorsed by the Magic Lantern team).
+- **External SSDs:** Not strictly required to disconnect, since the script resolves `/Volumes/EOS_DIGITAL` via `diskutil` and blocks `Internal` drives, but disconnecting unrelated external drives (especially any other volume named `EOS_DIGITAL`) is a good extra precaution before running `sudo dd`.
 
 ## Warning / Disclaimer
 
