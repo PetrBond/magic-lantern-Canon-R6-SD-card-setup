@@ -40,12 +40,14 @@ Canon R6 does not enable the Magic Lantern boot flag out of the box. Canon Basic
 chmod +x make_ml_script_card.sh
 ./make_ml_script_card.sh /Volumes/EOS_DIGITAL /path/to/bootflag-enable
 ```
+
 ### Walkthrough
 
 1. Format a ≤ 32 GB SDHC card in the camera so it becomes FAT32 (EOS_DIGITAL).
-2. Run make_ml_script_card.sh to back up the 512-byte FAT32 VBR, write SCRIPT at offset 0x1F0, verify the write, copy script.req (for DC_scriptdisk) and extend.m to the root, clean macOS metadata, and eject the card.
+2. Run **make_ml_script_card.sh** to back up the 512-byte FAT32 VBR, write **SCRIPT** at offset 0x1F0, verify the write, copy **script.req** (for DC_scriptdisk) and **extend.m** to the root, clean macOS metadata, and eject the card.
 3. Insert the card into Slot 2, power on, press Playback (▶), then press SET. Wait a few seconds and power off.
-4. Re-insert the card on your Mac and check BOOTFLAG.TXT:
+4. Re-insert the card on your Mac and check   **BOOTFLAG.TXT**:
+
 ```
 fw signature: 0xe95feb0e (expected 0xe95feb0e)
 EnableBootDisk() called
