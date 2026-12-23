@@ -52,14 +52,14 @@ chmod +x make_ml_script_card.sh
 fw signature: 0xe95feb0e (expected 0xe95feb0e)
 EnableBootDisk() called
 ```
-5. Important: Do not put BOOTDISK on this Step 1 card. Once the boot flag is enabled, any card with BOOTDISK and no autoexec.bin can hang the camera at power-on.
-6. To disable the boot flag later, repeat with the DisableBootDisk() variant of extend.m (no log file is written).
+5. Important: Do not put **BOOTDISK** on this Step 1 card. Once the boot flag is enabled, any card with BOOTDISK and no **autoexec.bin** can hang the camera at power-on.
+6. To disable the boot flag later, repeat with the **DisableBootDisk()** variant of **extend.m** (no log file is written).
 
 ## Step 2: Prepare the ML Boot Card (exFAT / autoexec.bin)
 
 ### Why Step 2 is needed
 
-Once the camera's boot flag is enabled, the card that holds Magic Lantern itself (autoexec.bin and ML/) still needs its VBR boot flags (BOOTDISK and EOS_DEVELOP) set and its exFAT checksums updated so the camera actually loads ML on startup.
+Once the camera's boot flag is enabled, the card that holds Magic Lantern itself (**autoexec.bin** and **ML/**) still needs its VBR boot flags (BOOTDISK and EOS_DEVELOP) set and its exFAT checksums updated so the camera actually loads ML on startup.
 
 ### Usage
 
@@ -70,6 +70,6 @@ chmod +x make_ml_card.sh
 ### Walkthrough
 
 1. Format the ML card in the camera (cards over 32 GB become exFAT).
-2. Extract the release archive to the card root so autoexec.bin and ML/ sit next to DCIM.
+2. Extract the release archive to the card root so **autoexec.bin** and **ML/** sit next to DCIM.
 3. Run make_ml_card.sh to back up the first 24 VBR sectors, verify the exFAT checksum, patch BOOTDISK and EOS_DEVELOP with recalculated checksums, remount/verify, and safely eject.
 4. Insert the card into the camera (off), power on, and press Trash (erase) to open the ML menu.
